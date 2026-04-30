@@ -22,14 +22,21 @@
  }
 
 /* Step 2 : 
- write a function getHumanChoice that gets input from the use
+ write a function getHumanChoice that gets input from the user
  use prompt method to get user input.*/
 
-
+function getHumanChoice(){
+      let choice = prompt("Enter you choice: ");
+      let userChoice = choice.toLowerCase();
+      return userChoice;
+}
 
 /*Step 3:
  declare variable to store scores of the computer and human
  namely : humanScore and computerScore */
+
+ let humanScore = 0;
+ let computerScore = 0;
 
 /*Step 4 :
  write function playRound that takes getHumanChoice and getComputerChoice as parameters
