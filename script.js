@@ -37,14 +37,15 @@ function getHumanChoice(){
      namely : humanScore and computerScore */
     let humanScore = 0;
     let computerScore = 0;
+    let Round = true;
 
-    let computerChoice = getComputerChoice();
    
 
 /*Step 4 :
  write function playRound that takes getHumanChoice and getComputerChoice as parameters
  and declares a winner , updates the scores    */
  function playRound(humanChoice , computerChoice){
+    getComputerChoice();
     
     if ( humanChoice === "rock" & computerChoice === "rock" | humanChoice === "paper" & computerChoice === "paper" | humanChoice === "scissors" & computerChoice === "scissors"){
         console.log("It's a tie.");
@@ -75,22 +76,50 @@ function getHumanChoice(){
         console.log("You win!Rock beats Scissors.");
         humanScore += 1;
     } 
-    console.log(humanScore);
-    console.log(computerScore);
+    scores.textContent += `Your Score: ${humanScore}`;
+    scores.textContent += `Computer Score: ${computerScore}`;
+    if (humanScore === 5){
+        result.textContent = "Congratulations! You win."
+        Round = false;
+    }
+    else if (computerScore === 5){
+        result.textContent = "Computer Wins."
+        Round = false;
+    }
 }
 
 const rock = document.createElement("button");
 rock.textContent = "rock";
-rock.addEventListener("click" , () => playRound("rock" , computerChoice));
+rock.addEventListener("click" , function() {
+    if (Round){
+    let computerChoice = getComputerChoice();
+    playRound("rock" , computerChoice);
+    }
+});
 document.body.appendChild(rock);
 
 const paper = document.createElement("button");
 paper.textContent = "paper";
-paper.addEventListener("click" ,() => playRound("paper", computerChoice));
+paper.addEventListener("click" ,function() {
+    if(Round){
+     let computerChoice = getComputerChoice();
+     playRound("paper", computerChoice);
+    }
+});
 document.body.appendChild(paper);
 
 const scissors = document.createElement("button");
 scissors.textContent = "scissors";
-scissors.addEventListener("click",() => playRound("scissors" , computerChoice));
+scissors.addEventListener("click",function() {
+    if(Round){
+     let computerChoice = getComputerChoice();
+     playRound("scissors" , computerChoice);
+    }
+});
 document.body.appendChild(scissors);
 
+const scores = document.createElement("div");
+document.body.appendChild(scores);
+
+const result = document.createElement("div");
+document.body.appendChild(result);
