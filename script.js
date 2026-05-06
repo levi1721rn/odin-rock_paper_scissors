@@ -31,11 +31,6 @@ function getHumanChoice(){
       return userChoice;
 }
 
-/*Step 5 :
- write a function playGame that will call the function playRound five times 
- keep track or that scores and declares a winner at the end of five rounds. */
-
-function playGame(){
     
     /*Step 3:
      declare variable to store scores of the computer and human
@@ -43,25 +38,8 @@ function playGame(){
     let humanScore = 0;
     let computerScore = 0;
 
-    let humanChoice = getHumanChoice();
     let computerChoice = getComputerChoice();
-    playRound(humanChoice , computerChoice);
-
-    humanChoice = getHumanChoice();
-    computerChoice = getComputerChoice();
-    playRound(humanChoice , computerChoice);
-    
-    humanChoice = getHumanChoice();
-    computerChoice = getComputerChoice();
-    playRound(humanChoice , computerChoice);
-
-    humanChoice = getHumanChoice();
-    computerChoice = getComputerChoice();
-    playRound(humanChoice , computerChoice);
-
-    humanChoice = getHumanChoice();
-    computerChoice = getComputerChoice();
-    playRound(humanChoice , computerChoice);
+   
 
 /*Step 4 :
  write function playRound that takes getHumanChoice and getComputerChoice as parameters
@@ -100,13 +78,6 @@ function playGame(){
     console.log(humanScore);
     console.log(computerScore);
 }
-    if (humanScore > computerScore){
-         console.log("Congratulations!You win.")
-    }
-    else{
-       console.log("Computer wins.")
-    }
-}
-playGame();
 
-     
+
+
