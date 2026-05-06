@@ -37,6 +37,8 @@ function getHumanChoice(){
      namely : humanScore and computerScore */
     let humanScore = 0;
     let computerScore = 0;
+
+    // declared a variable Round which is set to false if a player reaches 5 points.
     let Round = true;
 
    
@@ -76,13 +78,16 @@ function getHumanChoice(){
         console.log("You win!Rock beats Scissors.");
         humanScore += 1;
     } 
+    //adds human and computer scores to our div element scores.
     scores.textContent += `Your Score: ${humanScore}`;
     scores.textContent += `Computer Score: ${computerScore}`;
     if (humanScore === 5){
+        //adds human as winner to the div element result and sets round to false.
         result.textContent = "Congratulations! You win."
         Round = false;
     }
     else if (computerScore === 5){
+        //adds computer as winner to the div element result and sets round to false.
         result.textContent = "Computer Wins."
         Round = false;
     }
@@ -92,6 +97,7 @@ const rock = document.createElement("button");
 rock.textContent = "rock";
 rock.addEventListener("click" , function() {
     if (Round){
+        //plays the round if Round is true.
     let computerChoice = getComputerChoice();
     playRound("rock" , computerChoice);
     }
@@ -102,6 +108,7 @@ const paper = document.createElement("button");
 paper.textContent = "paper";
 paper.addEventListener("click" ,function() {
     if(Round){
+        //plays the round if Round is true.
      let computerChoice = getComputerChoice();
      playRound("paper", computerChoice);
     }
@@ -112,14 +119,17 @@ const scissors = document.createElement("button");
 scissors.textContent = "scissors";
 scissors.addEventListener("click",function() {
     if(Round){
+        //plays the round if Round is true.
      let computerChoice = getComputerChoice();
      playRound("scissors" , computerChoice);
     }
 });
 document.body.appendChild(scissors);
 
+//created a div element scores to display the scores of the players.
 const scores = document.createElement("div");
 document.body.appendChild(scores);
 
+//created a div element result to display the winner who reached 5 point first.
 const result = document.createElement("div");
 document.body.appendChild(result);
