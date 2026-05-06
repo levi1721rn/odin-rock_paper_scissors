@@ -79,5 +79,18 @@ function getHumanChoice(){
     console.log(computerScore);
 }
 
+const rock = document.createElement("button");
+rock.textContent = "rock";
+rock.addEventListener("click" , () => playRound("rock" , computerChoice));
+document.body.appendChild(rock);
 
+const paper = document.createElement("button");
+paper.textContent = "paper";
+paper.addEventListener("click" ,() => playRound("paper", computerChoice));
+document.body.appendChild(paper);
+
+const scissors = document.createElement("button");
+scissors.textContent = "scissors";
+scissors.addEventListener("click",() => playRound("scissors" , computerChoice));
+document.body.appendChild(scissors);
 
