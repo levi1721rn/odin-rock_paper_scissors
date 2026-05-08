@@ -49,32 +49,32 @@ function getHumanChoice(){
  function playRound(humanChoice , computerChoice){
     getComputerChoice();
     
-    if ( humanChoice === "rock" & computerChoice === "rock" | humanChoice === "paper" & computerChoice === "paper" | humanChoice === "scissors" & computerChoice === "scissors"){
+    if ( humanChoice === "rock" && computerChoice === "rock" || humanChoice === "paper" && computerChoice === "paper" || humanChoice === "scissors" && computerChoice === "scissors"){
         roundResult.textContent = " It's a tie.\n";
     }
-    else if (humanChoice === "rock" & computerChoice === "paper"){
+    else if (humanChoice === "rock" && computerChoice === "paper"){
         roundResult.textContent = " You lose!Paper beats Rock.\n";
         computerScore +=1;
     }
-    else if(humanChoice === "paper" & computerChoice === "scissors")
+    else if(humanChoice === "paper" && computerChoice === "scissors")
     {
          roundResult.textContent = " You lose!Scissors beats Paper.\n";
          computerScore += 1;
     }
-    else if(humanChoice === "scissors" & computerChoice === "rock"){
+    else if(humanChoice === "scissors" && computerChoice === "rock"){
         roundResult.textContent = " You lose!Rock beats Scissors.\n";
         computerScore += 1;
     } 
-    else if (humanChoice === "paper" & computerChoice === "rock"){
+    else if (humanChoice === "paper" && computerChoice === "rock"){
         roundResult.textContent = " You win!Paper beats Rock.\n";
         humanScore += 1;
     }
-    else if(humanChoice === "scissors" & computerChoice === "paper")
+    else if(humanChoice === "scissors" && computerChoice === "paper")
     {
         roundResult.textContent = " You win!Scissors beats Paper.\n";
         humanScore += 1;    
     }
-    else if(humanChoice === "rock" & computerChoice === "scissors"){
+    else if(humanChoice === "rock" && computerChoice === "scissors"){
         roundResult.textContent = " You win!Rock beats Scissors.\n";
         humanScore += 1;
     } 
